@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Issued Records — Library MS{% endblock %}
+{% block page_heading %}Issued Records{% endblock %}
+{% block page_sub %}Track all book issue and return transactions{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2>📋 All Issue Records</h2>
+    <a href="{{ url_for('issue_book') }}" class="btn btn-primary btn-sm">📤 Issue New Book</a>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Book Title</th>
+          <th>Student</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Fine (₹)</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td style="color:var(--text-muted);font-size:12px;">{{ r.issue_id }}</td>
+          <td>
+            <div style="font-weight:600;font-size:13.5px;">{{ r.title }}</div>
+            <div style="font-size:12px;color:var(--text-muted);">{{ r.author }}</div>
+          </td>
+          <td>
+            <div style="font-weight:600;">{{ r.student_name }}</div>
+            <div style="font-size:12px;color:var(--text-muted);">{{ r.roll_no }}</div>
+          </td>
+          <td>{{ r.issue_date }}</td>
+          <td>{{ r.due_date }}</td>
+          <td>{{ r.return_date if r.return_date else '—' }}</td>
+          <td>
+            {% if r.fine %}
+              <span style="color:var(--danger);font-weight:600;">₹{{ '%.2f'|format(r.fine) }}</span>
+            {% else %}—{% endif %}
+          </td>
+          <td>
+            {% if r.display_status == 'overdue' %}
+              <span class="badge badge-danger">⚠️ Overdue</span>
+            {% elif r.display_status == 'issued' %}
+              <span class="badge badge-warning">📤 Issued</span>
+            {% else %}
+              <span class="badge badge-success">✅ Returned</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if r.status == 'issued' %}
+              <a href="{{ url_for('return_book', issue_id=r.issue_id) }}" class="btn btn-success btn-sm">↩️ Return</a>
+            {% else %}
+              <span style="color:var(--text-muted);font-size:12px;">Done</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" class="no-data">
+            <span class="no-data-icon">📋</span>
+            No issue records found.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

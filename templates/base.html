@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Library Management System{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-row">
+        <div class="brand-icon">📚</div>
+        <div>
+          <h2>Library MS</h2>
+          <span>Management System</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Overview</div>
+      <a href="{{ url_for('dashboard') }}">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+
+      <div class="nav-section-title">Catalog</div>
+      <a href="{{ url_for('books') }}">
+        <span class="nav-icon">📖</span> Books
+      </a>
+      <a href="{{ url_for('students') }}">
+        <span class="nav-icon">🎓</span> Students
+      </a>
+
+      <div class="nav-section-title">Transactions</div>
+      <a href="{{ url_for('issue_book') }}">
+        <span class="nav-icon">📤</span> Issue Book
+      </a>
+      <a href="{{ url_for('issued_list') }}">
+        <span class="nav-icon">📋</span> Issued Records
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">{{ session.get('username', 'A')[0].upper() }}</div>
+      <div>
+        <div class="user-name">{{ session.get('username', '') }}</div>
+        <div class="user-role">Librarian</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="header">
+      <div class="header-left">
+        <h1>{% block page_heading %}Library Management System{% endblock %}</h1>
+        <p>{% block page_sub %}{% endblock %}</p>
+      </div>
+      <div class="header-right">
+        <div class="header-badge">
+          👤 <strong>{{ session.get('username', '') }}</strong>
+        </div>
+        <a href="{{ url_for('logout') }}" class="btn-logout">🚪 Logout</a>
+      </div>
+    </header>
+
+    <div class="page-body">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-container">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">
+                {% if category == 'success' %}✅
+                {% elif category == 'danger' %}❌
+                {% elif category == 'warning' %}⚠️
+                {% else %}ℹ️{% endif %}
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

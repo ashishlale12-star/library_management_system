@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Issue Book — Library MS{% endblock %}
+{% block page_heading %}Issue Book{% endblock %}
+{% block page_sub %}Issue a book to a student{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:720px;">
+  <div class="card-header"><h2>📤 Issue Details</h2></div>
+  <div class="card-body">
+    {% if books %}
+    <form method="POST" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="book_id">Select Book *</label>
+          <select id="book_id" name="book_id" required>
+            <option value="">— Choose an available book —</option>
+            {% for b in books %}
+              <option value="{{ b.book_id }}">
+                {{ b.title }} — {{ b.author }} &nbsp;(Available: {{ b.available_qty }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="roll_no">Select Student *</label>
+          <select id="roll_no" name="roll_no" required>
+            <option value="">— Choose a student —</option>
+            {% for s in students %}
+              <option value="{{ s.roll_no }}">{{ s.roll_no }} — {{ s.name }} ({{ s.department }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="issue_date">Issue Date *</label>
+          <input type="date" id="issue_date" name="issue_date" value="{{ today }}" required />
+        </div>
+        <div class="form-group">
+          <label for="due_date">Due Date * <small style="color:var(--text-muted);font-weight:400;">(default 14 days)</small></label>
+          <input type="date" id="due_date" name="due_date" value="{{ default_due }}" required />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">📤 Issue Book</button>
+        <a href="{{ url_for('issued_list') }}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+    {% else %}
+    <div class="no-data">
+      <span class="no-data-icon">📭</span>
+      No books are currently available for issue.
+      <br><br>
+      <a href="{{ url_for('books') }}" class="btn btn-outline">View Books</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

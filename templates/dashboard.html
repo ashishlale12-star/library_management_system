@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Library MS{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block page_sub %}Welcome back, here's what's happening today.{% endblock %}
+
+{% block content %}
+
+<!-- Stat Cards -->
+<div class="stats-grid">
+  <div class="stat-card blue">
+    <div class="stat-icon">📚</div>
+    <div class="stat-info">
+      <h3>{{ total_books }}</h3>
+      <p>Total Books</p>
+    </div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon">🎓</div>
+    <div class="stat-info">
+      <h3>{{ total_students }}</h3>
+      <p>Registered Students</p>
+    </div>
+  </div>
+  <div class="stat-card orange">
+    <div class="stat-icon">📤</div>
+    <div class="stat-info">
+      <h3>{{ total_issued }}</h3>
+      <p>Books Issued</p>
+    </div>
+  </div>
+  <div class="stat-card red">
+    <div class="stat-icon">⚠️</div>
+    <div class="stat-info">
+      <h3>{{ overdue }}</h3>
+      <p>Overdue Returns</p>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Grid -->
+<div class="dashboard-grid">
+
+  <!-- Quick Actions -->
+  <div class="card">
+    <div class="card-header"><h2>⚡ Quick Actions</h2></div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+      <a href="{{ url_for('add_book') }}" class="quick-action-btn">
+        <div class="qa-icon" style="background:#eef2ff;">➕</div>
+        <span>Add New Book</span>
+        <span class="qa-arrow">›</span>
+      </a>
+      <a href="{{ url_for('add_student') }}" class="quick-action-btn">
+        <div class="qa-icon" style="background:#ecfdf5;">🎓</div>
+        <span>Register Student</span>
+        <span class="qa-arrow">›</span>
+      </a>
+      <a href="{{ url_for('issue_book') }}" class="quick-action-btn">
+        <div class="qa-icon" style="background:#fffbeb;">📤</div>
+        <span>Issue a Book</span>
+        <span class="qa-arrow">›</span>
+      </a>
+      <a href="{{ url_for('issued_list') }}" class="quick-action-btn">
+        <div class="qa-icon" style="background:#eff6ff;">📋</div>
+        <span>View Issued Records</span>
+        <span class="qa-arrow">›</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats Summary -->
+  <div class="card">
+    <div class="card-header"><h2>📊 Summary</h2></div>
+    <div class="card-body">
+      <table class="stats-table" style="width:100%;">
+        <tr>
+          <td>Total Books in Library</td>
+          <td><span class="badge badge-info">{{ total_books }}</span></td>
+        </tr>
+        <tr>
+          <td>Registered Students</td>
+          <td><span class="badge badge-purple">{{ total_students }}</span></td>
+        </tr>
+        <tr>
+          <td>Currently Issued</td>
+          <td><span class="badge badge-warning">{{ total_issued }}</span></td>
+        </tr>
+        <tr>
+          <td>Overdue Returns</td>
+          <td>
+            <span class="badge {% if overdue > 0 %}badge-danger{% else %}badge-success{% endif %}">
+              {{ overdue }}
+            </span>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

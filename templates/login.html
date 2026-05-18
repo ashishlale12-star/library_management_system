@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Library Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+<div class="login-page">
+
+  <!-- Left Panel -->
+  <div class="login-left">
+    <div class="brand">
+      <div class="brand-icon">📚</div>
+      <div>
+        <h1>Library MS</h1>
+        <span>Management System</span>
+      </div>
+    </div>
+    <h2>Manage your<br><span>library smarter.</span></h2>
+    <p>A complete solution for book management, student records, and issue tracking — built for your DBMS mini project.</p>
+    <div class="login-features">
+      <div class="login-feature">
+        <div class="feat-icon">📖</div>
+        <span>Full Book Catalog with CRUD operations</span>
+      </div>
+      <div class="login-feature">
+        <div class="feat-icon">🎓</div>
+        <span>Student management and tracking</span>
+      </div>
+      <div class="login-feature">
+        <div class="feat-icon">📤</div>
+        <span>Issue & return with fine calculation</span>
+      </div>
+      <div class="login-feature">
+        <div class="feat-icon">📊</div>
+        <span>Real-time dashboard statistics</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="login-right">
+    <div class="login-card">
+      <h2 class="card-title">Welcome back 👋</h2>
+      <p class="card-sub">Sign in to your librarian account</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" style="margin-bottom:16px;">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-login">Sign In →</button>
+      </form>
+
+      <div class="login-hint">
+        🔑 Default credentials: <strong>admin</strong> / <strong>admin123</strong>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

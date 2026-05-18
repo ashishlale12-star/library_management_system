@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Return Book — Library MS{% endblock %}
+{% block page_heading %}Return Book{% endblock %}
+{% block page_sub %}Process a book return{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:560px;">
+  <div class="card-header"><h2>↩️ Return Details</h2></div>
+  <div class="card-body">
+
+    <div class="info-box">
+      <div class="info-row">
+        <span class="label">📖 Book</span>
+        <span class="value">{{ record.title }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">🎓 Student</span>
+        <span class="value">{{ record.student_name }} ({{ record.roll_no }})</span>
+      </div>
+      <div class="info-row">
+        <span class="label">📅 Issue Date</span>
+        <span class="value">{{ record.issue_date }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">⏰ Due Date</span>
+        <span class="value">
+          {{ record.due_date }}
+          {% if record.due_date.isoformat() < today %}
+            <span class="badge badge-danger" style="margin-left:8px;">Overdue</span>
+          {% endif %}
+        </span>
+      </div>
+    </div>
+
+    <form method="POST" novalidate>
+      <div class="form-group" style="max-width:280px;">
+        <label for="return_date">Return Date *</label>
+        <input type="date" id="return_date" name="return_date" value="{{ today }}" required />
+      </div>
+
+      <div class="fine-note">
+        💡 Fine is calculated at <strong>₹2 per day</strong> after the due date.
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">✅ Confirm Return</button>
+        <a href="{{ url_for('issued_list') }}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
